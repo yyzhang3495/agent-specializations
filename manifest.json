@@ -1,0 +1,1049 @@
+{
+  "schema_version": 2,
+  "repo": {
+    "name": "agent-specializations",
+    "version": "0.2.0",
+    "updated": "2026-12-18",
+    "description": "Clickable specialization profiles layered on agent-essentials. Minimal defaults, optional upgrades, link-first third-party entries."
+  },
+  "tooling_version": "0.2.0",
+  "dependencies": [
+    {
+      "repo": "yyzhang3495/agent-essentials",
+      "version": ">=0.2.0 <0.3.0",
+      "required_ids": [
+        "native-progressive-disclosure",
+        "skill-router",
+        "context-budget",
+        "install-gate",
+        "vercel-find-skills",
+        "nvidia-skillspector"
+      ]
+    }
+  ],
+  "profiles": {
+    "content-automation": {
+      "description": "Make the asset: ideation, script, generation, edit, captions, render, QA handoff."
+    },
+    "content-outbound": {
+      "description": "Publish and operate: scheduling, posting package, comments, polls, stories, account warming within platform rules, analytics feedback."
+    },
+    "marketing": {
+      "description": "Positioning, copy, CRO, SEO/local SEO, competitor and market evidence."
+    },
+    "outbound-sales": {
+      "description": "Prospecting, cold email, verification, sending infrastructure, CRM, follow-up with approval gates."
+    },
+    "engineering": {
+      "description": "Build software: process, docs, code search, GitHub, vendor APIs, automation glue."
+    },
+    "qa": {
+      "description": "Checks: browser verification, evals, regression, review gates, skill quality."
+    },
+    "reverse-engineering": {
+      "description": "Authorized analysis of binaries, apps, APIs, and network behavior. Static first, dynamic only with permission."
+    },
+    "documents-research": {
+      "description": "Documents and evidence: office files, known-site extraction, discovery search, media ingestion."
+    },
+    "commerce-arbitrage": {
+      "description": "Shopify to Marketplace/Kijiji assisted workflow: product evidence, pricing, listing drafts, approval before posting. No unofficial scraping/posting bots."
+    }
+  },
+  "entries": [
+    {
+      "id": "superpowers-selective",
+      "name": "Superpowers selective process skills",
+      "category": "engineering process",
+      "type": "plugin / SKILL.md skills",
+      "purpose": "Planning, systematic debugging, test-driven development, verification before completion, and code-review discipline.",
+      "upstream_url": "https://github.com/obra/superpowers",
+      "install": {
+        "method": "Selective skills or harness plugin after audit",
+        "command": "",
+        "notes": "Use the upstream install doc for the target harness. Do not stack another mandatory methodology on top."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: obra/superpowers active, MIT, software-development methodology; install selected skills only, not the bootstrap that forces skill checks before every action.",
+      "why_chosen": "Best maintained process layer for planning, systematic debugging, TDD, verification, and review. Selective singles only; the always-on bootstrap is rejected as bloat/conflict with skill-router.",
+      "alternatives_rejected": "wshobson singles overlap; ECC/oh-my-agent workflows are heavier. See docs/duplicate-decisions.md.",
+      "risk": "Full plugin is opinionated and auto-triggering. Audit hooks/bootstrap. Prefer selected skills: brainstorming, writing-plans, systematic-debugging, test-driven-development, verification-before-completion, requesting-code-review.",
+      "audit_status": "Scan each selected skill and hook with SkillSpector --no-llm before installing.",
+      "tier": "default",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "engineering",
+        "qa",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "engineering": "default",
+        "qa": "default",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "anthropic-document-skills",
+      "name": "Anthropic document skills",
+      "category": "documents",
+      "type": "SKILL.md skills",
+      "purpose": "Create and edit Word, PDF, PowerPoint, and Excel files with official Anthropic skill workflows.",
+      "upstream_url": "https://github.com/anthropics/skills",
+      "install": {
+        "method": "Selective skill/plugin install",
+        "command": "",
+        "notes": "Select docx, pdf, pptx, and xlsx first."
+      },
+      "license": "Per-folder license. Document skill folders are proprietary/source-available reference implementations; verify each folder before copying or commercial reliance.",
+      "activity": "Checked 2026-12-18: Anthropic official skills repo, docx/pdf/pptx/xlsx folders. Link-first; do not vendor.",
+      "why_chosen": "Strongest provenance for common document formats. Add webapp-testing, mcp-builder, or skill-creator only for those jobs.",
+      "alternatives_rejected": "OpenAI document skills and catalog copies overlap. Anthropic versions win on provenance for this stack.",
+      "risk": "Scripts run locally and convert files. Audit scripts and dependencies. Do not install the whole repo by default.",
+      "audit_status": "Scan each selected skill with SkillSpector --no-llm before installing.",
+      "tier": "default",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "documents-research"
+      ],
+      "profile_tiers": {
+        "documents-research": "default"
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "category": "research",
+      "type": "MCP server + CLI + optional skill",
+      "purpose": "Fetch version-specific library documentation and examples during coding.",
+      "upstream_url": "https://github.com/upstash/context7",
+      "install": {
+        "method": "MCP or CLI setup",
+        "command": "npx ctx7 setup",
+        "notes": "Manual MCP options are documented upstream. Do not send private code in queries unnecessarily."
+      },
+      "license": "MIT for repo/MCP server. Hosted service terms and limits apply.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Active Upstash project.",
+      "why_chosen": "Two focused tools are leaner than installing dozens of framework skills and reduce stale API guesses.",
+      "alternatives_rejected": "Vendor skills still win for vendor-specific workflows. Context7 wins for third-party library accuracy.",
+      "risk": "Docs are community-contributed and not guaranteed. API key, rate limits, and query privacy apply.",
+      "audit_status": "Not a skill by default. Review MCP configuration and optional skill before enabling.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "medium: MCP tool descriptions; docs fetched on demand",
+      "profiles": [
+        "engineering",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "engineering": "default",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "category": "browser",
+      "type": "MCP server",
+      "purpose": "Automate and verify websites through accessibility snapshots, clicks, forms, extraction, screenshots, and flow tests.",
+      "upstream_url": "https://github.com/microsoft/playwright-mcp",
+      "install": {
+        "method": "MCP server via npx",
+        "command": "npx -y @playwright/mcp",
+        "notes": "Pin a version after audit instead of relying on latest for a durable setup."
+      },
+      "license": "Apache-2.0",
+      "activity": "Checked 2026-12-18: Microsoft official Playwright MCP, Apache-2.0, active releases. Pin version; isolated browser profile by default.",
+      "why_chosen": "Best default browser tool for site verification, landing-page QA, quote/booking flow checks, and content research when the harness lacks a strong native browser.",
+      "alternatives_rejected": "Chrome DevTools MCP is better for performance, console, network, and memory debugging. Do not enable both everywhere by default.",
+      "risk": "Use isolated browser profile by default. Persistent logged-in profile only for explicit signed-in work. Origin allowlists are not a security boundary. Pin version, never floating latest in durable config.",
+      "audit_status": "Not a skill. Review MCP tools and browser profile boundaries before enabling.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "high if always enabled: large MCP tool surface plus page snapshots. Enable per project.",
+      "profiles": [
+        "qa",
+        "engineering",
+        "content-automation",
+        "content-outbound",
+        "commerce-arbitrage",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "qa": "default",
+        "engineering": "optional",
+        "content-automation": "optional",
+        "content-outbound": "optional",
+        "commerce-arbitrage": "optional",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "serena",
+      "name": "Serena",
+      "category": "coding context",
+      "type": "MCP toolkit",
+      "purpose": "Symbol-level code retrieval, references, overview, and editing through language servers.",
+      "upstream_url": "https://github.com/oraios/serena",
+      "install": {
+        "method": "CLI/MCP install per project",
+        "command": "uv tool install -p 3.13 serena-agent",
+        "notes": "Upstream warns against marketplace installs with outdated commands. Follow upstream setup."
+      },
+      "license": "Application GPL-3.0-or-later. SolidLSP component MIT.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Active project with recent commits and releases.",
+      "why_chosen": "Real context savings on larger codebases by avoiding whole-file reads and grep-and-paste edits.",
+      "alternatives_rejected": "Context Mode indexes output and files. Serena understands code symbols. Native grep/read is enough for small repos.",
+      "risk": "Large MCP tool surface can bloat context. Project-scope it, trim tools, disable usage reporting if desired, and review language-server downloads.",
+      "audit_status": "Not a skill. Review MCP configuration before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "high: large MCP tool surface; project-scope and trim tools",
+      "profiles": [
+        "engineering",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "engineering": "optional",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo",
+      "category": "evals",
+      "type": "CLI/library",
+      "purpose": "Repeatable prompt, model, trajectory, and red-team evaluations in local or CI workflows.",
+      "upstream_url": "https://github.com/promptfoo/promptfoo",
+      "install": {
+        "method": "CLI install",
+        "command": "npm install -g promptfoo",
+        "notes": "Add only when CI evals are a real need."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: promptfoo/promptfoo active, MIT. Note ownership: part of OpenAI per upstream README; config remains portable/forkable.",
+      "why_chosen": "Best option when evals need to run unattended or on every change.",
+      "alternatives_rejected": "Anthropic skill-creator covers per-skill evals with less setup.",
+      "risk": "Prompts go to configured providers. API keys, grader cost, and variance need control. Pin versions in CI.",
+      "audit_status": "Not a skill. Review provider configuration before running evals with private prompts.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "none until evals run; provider calls cost tokens/money",
+      "profiles": [
+        "qa",
+        "engineering"
+      ],
+      "profile_tiers": {
+        "qa": "default",
+        "engineering": "optional"
+      }
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "category": "content production",
+      "type": "framework + CLI + agent skills",
+      "purpose": "HTML/CSS/JS video compositions rendered to MP4 with captions, media workflows, product-launch, faceless, and talking-head patterns.",
+      "upstream_url": "https://github.com/heygen-com/hyperframes",
+      "install": {
+        "method": "Selective skills plus CLI",
+        "command": "npx skills add heygen-com/hyperframes",
+        "notes": "Use cover frames or stills for thumbnails before adding a separate thumbnail skill."
+      },
+      "license": "Apache-2.0 framework. Hosted Studio/credits are separate commercial layer.",
+      "activity": "Checked 2026-12-18: HeyGen HyperFrames active, Apache-2.0 framework/CLI/skills, no commercial headcount threshold. Pin a current release; do not preview untrusted compositions.",
+      "why_chosen": "Default renderer: HTML/CSS/JS compositions, agent skills, deterministic MP4, permissive license. Beats Remotion on license and agent-first authoring for Alex.",
+      "alternatives_rejected": "Remotion optional for React component libraries; Agent Screenplay optional for screen-capture explainers only.",
+      "risk": "Young and fast-changing. Pin versions. Review community skills separately from core skills. Requires Node and FFmpeg/Chrome rendering resources.",
+      "audit_status": "Scan selected skills with SkillSpector --no-llm before installing.",
+      "tier": "default",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "default"
+      }
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "category": "content production",
+      "type": "Python library",
+      "purpose": "Local transcription with timed segments, word timestamps, and voice activity detection for captions.",
+      "upstream_url": "https://github.com/SYSTRAN/faster-whisper",
+      "install": {
+        "method": "Python package",
+        "command": "pip install faster-whisper",
+        "notes": "Keep transcription local where possible."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: SYSTRAN/faster-whisper, MIT, maintained; model weights have their own terms.",
+      "why_chosen": "Lean local caption engine for HyperFrames or Remotion. CPU int8 can work for short-form content.",
+      "alternatives_rejected": "WhisperX is deferred until forced alignment or diarization is needed. whisper.cpp is less direct for a Python/OpenCode pipeline.",
+      "risk": "Model files and fine-tunes need separate license checks. GPU use needs CUDA/cuBLAS/cuDNN setup.",
+      "audit_status": "Not a skill. Review model source and license before commercial use.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "none in context; local CPU/GPU compute",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "default"
+      }
+    },
+    {
+      "id": "remotion-skills",
+      "name": "Remotion Agent Skills",
+      "category": "content production",
+      "type": "official skills + framework",
+      "purpose": "React-based programmatic video, captions, markup, rendering, Studio, and upgrade workflows.",
+      "upstream_url": "https://www.remotion.dev/docs/agents/skills",
+      "install": {
+        "method": "Selective skills inside a Remotion project",
+        "command": "npx remotion skills add",
+        "notes": "Optional specialist, not core."
+      },
+      "license": "Remotion is source-available with company-license thresholds. Skills repo license needs verification at install time.",
+      "activity": "Checked 2026-12-18: official Remotion skills; framework is source-available with company-size license thresholds. Verify terms before commercial scale.",
+      "why_chosen": "Specialist choice for code-drawn character animation, maps, and reusable React templates HyperFrames handles poorly.",
+      "alternatives_rejected": "HyperFrames is the default renderer. Do not make both defaults. Official Remotion skills are safer than flagged stickman/what-if skills.",
+      "risk": "License thresholds matter for business use. Verify current terms before commercial production.",
+      "audit_status": "Scan selected skills with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "category": "content research",
+      "type": "CLI",
+      "purpose": "Ingest owned or licensed media, subtitles, and metadata for analysis or repurposing.",
+      "upstream_url": "https://github.com/yt-dlp/yt-dlp",
+      "install": {
+        "method": "Python package or upstream binary",
+        "command": "pip install yt-dlp",
+        "notes": "Use for owned/licensed material and research metadata."
+      },
+      "license": "Unlicense for source distribution. Some bundled executables contain GPLv3+ components.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Extremely active project.",
+      "why_chosen": "Useful for Alex's own videos, licensed references, subtitles, and metadata.",
+      "alternatives_rejected": "No direct replacement in the lean stack. Browser downloaders and scrapers are rejected.",
+      "risk": "Copyright and platform terms still apply. Do not download and repost other creators' work or bypass restrictions.",
+      "audit_status": "Not a skill. Review command options and output paths before automation.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; downloads can be large",
+      "profiles": [
+        "content-automation",
+        "documents-research"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional",
+        "documents-research": "optional"
+      }
+    },
+    {
+      "id": "postiz",
+      "name": "Postiz",
+      "category": "distribution",
+      "type": "social scheduler + API + CLI + MCP",
+      "purpose": "Schedule and manage social posts across major networks through API, CLI, or MCP.",
+      "upstream_url": "https://github.com/gitroomhq/postiz-app",
+      "install": {
+        "method": "Cloud first or self-host with Docker Compose",
+        "command": "",
+        "notes": "Add only when scheduling volume proves the need."
+      },
+      "license": "AGPL-3.0",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Active project with Dec 2026 releases.",
+      "why_chosen": "Optional scheduler only when volume justifies self-hosting. Native platform tools and Muse connectors are leaner at current volume; comments/DMs/polls/stories still need platform-native routes.",
+      "alternatives_rejected": "Native platform and Muse connectors plus a simple queue are leaner at low volume.",
+      "risk": "Self-hosting is operationally heavy. Scheduling support varies by network and platform approval. Comments, DMs, polls, and stories still need platform-native or official API routes.",
+      "audit_status": "Not a skill. Review OAuth scopes, MCP tools, and publishing approvals before connecting accounts.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; self-hosting/ops cost",
+      "profiles": [
+        "content-outbound"
+      ],
+      "profile_tiers": {
+        "content-outbound": "optional"
+      }
+    },
+    {
+      "id": "agent-screenplay",
+      "name": "Agent Screenplay",
+      "category": "content production",
+      "type": "CLI + MCP + skill",
+      "purpose": "Script-driven screen recordings, explainers, narration, captions, and rendered product videos.",
+      "upstream_url": "https://github.com/gmpetrov/agent-screenplay",
+      "install": {
+        "method": "Upstream install after audit",
+        "command": "",
+        "notes": "Optional specialist. Do not duplicate it into this repo."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Already present locally. Verify current upstream activity before updating.",
+      "why_chosen": "Useful for product demos and explainers that need browser or desktop capture rather than generated clips.",
+      "alternatives_rejected": "HyperFrames covers general video composition. Agent Screenplay is narrower and capture-focused.",
+      "risk": "Desktop/browser capture, narration providers, and account login flows need permission review.",
+      "audit_status": "Scan the bundled skill and review scripts/MCP before updating or reinstalling.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "cli-anything",
+      "name": "CLI-Anything",
+      "category": "automation",
+      "type": "CLI generator + registry",
+      "purpose": "Generate agent-callable CLI wrappers around software with native automation APIs, JSON output, tests, and generated skills.",
+      "upstream_url": "https://github.com/HKUDS/CLI-Anything",
+      "install": {
+        "method": "Clone and generate selectively after review",
+        "command": "",
+        "notes": "Do not auto-install CLIs from the registry."
+      },
+      "license": "Apache-2.0",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Previously checked locally on 2026-12-05. Legit, save verdict.",
+      "why_chosen": "Potentially useful for wrapping GIMP, Blender, LibreOffice, OBS, Kdenlive, and similar content tools.",
+      "alternatives_rejected": "Native APIs and existing MCP servers win when available. It does not bypass paid APIs or scraping limits.",
+      "risk": "Generated and community CLIs run with user permissions and minimal sandboxing. Generation costs model tokens.",
+      "audit_status": "Review generated code and scan generated skills with SkillSpector --no-llm before use.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "medium: generated CLI/skill must be reviewed; generation costs tokens",
+      "profiles": [
+        "engineering",
+        "content-automation",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "engineering": "optional",
+        "content-automation": "optional",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "marketingskills-selective",
+      "name": "marketingskills selective set",
+      "category": "marketing",
+      "type": "SKILL.md skills catalog",
+      "purpose": "Product marketing context, copywriting, CRO, SEO audit, cold email, social, video, content strategy, prospecting, sales enablement, competitor profiling, and AI SEO.",
+      "upstream_url": "https://github.com/coreyhaines31/marketingskills",
+      "install": {
+        "method": "Selective skill install, named singles only",
+        "command": "npx skills add coreyhaines31/marketingskills --skill product-marketing",
+        "notes": "Examples by profile in profile docs. Never bulk install the collection."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: coreyhaines31/marketingskills active, MIT, dozens of skills. Install named singles only. Prior local scan flagged the group CAUTION; scan each selected skill.",
+      "why_chosen": "Strongest marketing brain already in Alex's stack. Selective additions fill content, prospecting, sales, competitor, and AI-search gaps without bulk bloat.",
+      "alternatives_rejected": "Agency personas and generic marketing prompt packs overlap with less structure.",
+      "risk": "Do not bulk install all skills. Partner integrations are disclosed upstream; check recommendations, bundled CLI/scripts, and stale local copies before updating.",
+      "audit_status": "Scan each new or updated skill with SkillSpector --no-llm before installing. Prior local scan flagged the marketingskills group CAUTION, so review findings per skill.",
+      "tier": "default",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "marketing",
+        "outbound-sales",
+        "content-automation",
+        "content-outbound"
+      ],
+      "profile_tiers": {
+        "marketing": "default",
+        "outbound-sales": "default",
+        "content-automation": "optional",
+        "content-outbound": "default"
+      }
+    },
+    {
+      "id": "seo-local",
+      "name": "Local SEO skill",
+      "category": "marketing",
+      "type": "SKILL.md skill",
+      "purpose": "Audit Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure.",
+      "upstream_url": "https://github.com/AgriciDaniel/claude-seo",
+      "install": {
+        "method": "Selective skill install after audit",
+        "command": "",
+        "notes": "Optional local-business specialist."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: retained optional for local-business work. Prior local scan CAUTION; review before use.",
+      "why_chosen": "Direct fit for local-business marketing and Northsite-style clients.",
+      "alternatives_rejected": "marketingskills seo-audit covers general SEO. DataForSEO adds live data when needed.",
+      "risk": "Prior local scan flagged seo-local CAUTION. Review scripts, references, and data claims before use.",
+      "audit_status": "Scan with SkillSpector --no-llm before installing or updating.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "marketing"
+      ],
+      "profile_tiers": {
+        "marketing": "optional"
+      }
+    },
+    {
+      "id": "dataforseo-mcp",
+      "name": "DataForSEO MCP",
+      "category": "marketing data",
+      "type": "MCP server + CLI",
+      "purpose": "Live SERP, keyword, backlink, on-page, domain, AI-optimization, and business-data API calls for SEO work.",
+      "upstream_url": "https://github.com/dataforseo/mcp-server-typescript",
+      "install": {
+        "method": "Hosted MCP or npx server",
+        "command": "npx dataforseo-mcp-server@latest",
+        "notes": "Add only for paid or client SEO work."
+      },
+      "license": "Apache-2.0 MCP server. API use is pay-as-you-go.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official MCP server actively updated in Dec 2026.",
+      "why_chosen": "Adds live data that SEO skills cannot invent.",
+      "alternatives_rejected": "seo-audit and seo-local provide judgment. DataForSEO provides evidence. Firecrawl is better for page extraction.",
+      "risk": "Paid API, minimum balance, and generic authenticated request tool need budget caps, endpoint allowlists, and confirmation for expensive calls.",
+      "audit_status": "Not a skill. Review MCP tools and API key scope before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "medium: MCP tools plus paid API calls",
+      "profiles": [
+        "marketing"
+      ],
+      "profile_tiers": {
+        "marketing": "optional"
+      }
+    },
+    {
+      "id": "firecrawl-mcp",
+      "name": "Firecrawl MCP",
+      "category": "research",
+      "type": "MCP server",
+      "purpose": "Search, scrape, and crawl known websites into clean Markdown or structured data for prospect, competitor, and client research.",
+      "upstream_url": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "install": {
+        "method": "Hosted MCP or npx server with API key in secure config",
+        "command": "npx -y firecrawl-mcp",
+        "notes": "Keep API keys in secure harness configuration, never in this repo."
+      },
+      "license": "MIT MCP server. Firecrawl API is paid/credit-based.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official server, active in Dec 2026.",
+      "why_chosen": "Default known-site extraction/crawl layer. Exa is the discovery alternative; running both by default duplicates search behavior and cost.",
+      "alternatives_rejected": "Exa optional for semantic discovery. Playwright is for interaction/verification, not bulk extraction.",
+      "risk": "Full upstream profile has many tools including interact/agent/enrichment that duplicate Playwright/Hunter. Use keyless/search-only endpoint or allowlist scrape/map/search; cap credits.",
+      "audit_status": "Not a skill. Review MCP tools, API key handling, and crawl limits before enabling.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "high if always enabled: many MCP tools; enable per project, cap crawl/credits",
+      "profiles": [
+        "marketing",
+        "outbound-sales",
+        "documents-research",
+        "commerce-arbitrage",
+        "engineering"
+      ],
+      "profile_tiers": {
+        "marketing": "default",
+        "outbound-sales": "default",
+        "documents-research": "default",
+        "commerce-arbitrage": "optional",
+        "engineering": "optional"
+      }
+    },
+    {
+      "id": "exa-mcp",
+      "name": "Exa MCP",
+      "category": "research",
+      "type": "hosted MCP server + bundled skills",
+      "purpose": "Semantic web search and fetch for discovering companies, competitors, articles, and people.",
+      "upstream_url": "https://github.com/exa-labs/exa-mcp-server",
+      "install": {
+        "method": "Hosted MCP connection",
+        "command": "",
+        "notes": "Add only if lead or competitor discovery is weak."
+      },
+      "license": "MIT server. Hosted search API is proprietary and rate-limited or paid.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Active project in Dec 2026.",
+      "why_chosen": "Better than Firecrawl when Alex does not already have URLs and discovery is the bottleneck.",
+      "alternatives_rejected": "Firecrawl wins for known-site extraction. Running both by default adds cost and duplicate search behavior.",
+      "risk": "Anonymous use is rate-limited. OAuth/API key, data provenance, and personal-data rules apply.",
+      "audit_status": "Review MCP tools and scan bundled skills with SkillSpector --no-llm before installing them.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "low-medium: hosted search tools",
+      "profiles": [
+        "marketing",
+        "outbound-sales",
+        "documents-research",
+        "engineering"
+      ],
+      "profile_tiers": {
+        "marketing": "optional",
+        "outbound-sales": "optional",
+        "documents-research": "optional",
+        "engineering": "optional"
+      }
+    },
+    {
+      "id": "vercel-web-skills",
+      "name": "Vercel React and web design skills",
+      "category": "web engineering",
+      "type": "SKILL.md skills",
+      "purpose": "React/Next.js performance rules and web UI, accessibility, and UX audit guidance from Vercel.",
+      "upstream_url": "https://github.com/vercel-labs/agent-skills",
+      "install": {
+        "method": "Selective skill installs",
+        "command": "npx skills add vercel-labs/agent-skills --skill react-best-practices",
+        "notes": "Install react-best-practices and web-design-guidelines separately."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-18: Vercel official agent skills, MIT. Alex's audit waiver covers find-skills only, so scan these before install.",
+      "why_chosen": "High-signal vendor guidance for Alex's web builds without installing the whole Vercel deployment pack.",
+      "alternatives_rejected": "ECC, wshobson frontend skills, agency frontend personas, and VoltAgent frontend agents overlap with weaker provenance.",
+      "risk": "Large references can bloat context. Deploy and optimize skills touch accounts, billing, and production, so keep them conditional.",
+      "audit_status": "Alex waived audit only for Vercel find-skills. Scan these selected skills with SkillSpector --no-llm before installing unless he extends the waiver.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "engineering",
+        "marketing"
+      ],
+      "profile_tiers": {
+        "engineering": "optional",
+        "marketing": "optional"
+      }
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter API/MCP",
+      "category": "outbound data",
+      "type": "commercial API + hosted MCP",
+      "purpose": "Find and verify email addresses and enrich company or person data from a known domain.",
+      "upstream_url": "https://hunter.io/api",
+      "install": {
+        "method": "Commercial API or hosted MCP after account setup",
+        "command": "",
+        "notes": "Add only when outbound is active."
+      },
+      "license": "Commercial SaaS, credit-based.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official API and hosted MCP current in Dec 2026.",
+      "why_chosen": "Leaner than a broad database for Northsite-style local businesses that start from a known domain.",
+      "alternatives_rejected": "Apollo is broader. Harvey/Sellbird is rejected DO_NOT_INSTALL. Google Places is not a retained lead-list builder and has no email field.",
+      "risk": "A found or guessed email is not CASL consent. Keep provenance, relevance, sender identification, unsubscribe, and suppression records.",
+      "audit_status": "Not a skill. Review MCP tools, API key scope, and data-retention rules before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; paid credits and personal-data rules",
+      "profiles": [
+        "outbound-sales"
+      ],
+      "profile_tiers": {
+        "outbound-sales": "optional"
+      }
+    },
+    {
+      "id": "instantly",
+      "name": "Instantly API/MCP",
+      "category": "outbound sending",
+      "type": "commercial API + hosted MCP",
+      "purpose": "Cold-email campaigns, leads, sending accounts, warmup, Unibox, analytics, webhooks, and scoped API keys.",
+      "upstream_url": "https://developer.instantly.ai/api-reference/lead/create-lead",
+      "install": {
+        "method": "Commercial API v2 or hosted MCP after account setup",
+        "command": "",
+        "notes": "Do not activate campaigns from an agent without explicit approval."
+      },
+      "license": "Commercial SaaS. API access requires a paid outreach plan.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Developer docs current in Dec 2026.",
+      "why_chosen": "Use only when outbound volume justifies dedicated sending infrastructure. Scoped keys are safer than broad admin keys.",
+      "alternatives_rejected": "Smartlead overlaps. Homemade senders are rejected. Harvey/Sellbird is rejected DO_NOT_INSTALL.",
+      "risk": "Requires secondary domains, verification, suppression handling, CASL review, and human approval before campaign activation.",
+      "audit_status": "Not a skill. Review MCP tools and API key scope before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; sending infrastructure and compliance cost",
+      "profiles": [
+        "outbound-sales"
+      ],
+      "profile_tiers": {
+        "outbound-sales": "optional"
+      }
+    },
+    {
+      "id": "hubspot-mcp",
+      "name": "HubSpot MCP",
+      "category": "sales operations",
+      "type": "hosted MCP server",
+      "purpose": "Managed CRM access to contacts, companies, deals, tasks, and notes with OAuth and permission inheritance.",
+      "upstream_url": "https://developers.hubspot.com/ai-tools/mcp",
+      "install": {
+        "method": "Hosted MCP with OAuth after account setup",
+        "command": "",
+        "notes": "Optional until outbound volume needs a real CRM."
+      },
+      "license": "Commercial hosted service. Some tools are subscription-gated.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official HubSpot MCP generally available in Dec 2026 research.",
+      "why_chosen": "Leaner operationally than self-hosting a CRM. Write confirmations fit agent workflows.",
+      "alternatives_rejected": "Twenty CRM gives data ownership but adds backups, upgrades, patching, and license review. Choose one CRM only.",
+      "risk": "CRM writes can corrupt pipeline data. Require confirmation until workflows are proven.",
+      "audit_status": "Not a skill. Review OAuth scopes and MCP write tools before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "medium: CRM MCP tools; write access risk",
+      "profiles": [
+        "outbound-sales"
+      ],
+      "profile_tiers": {
+        "outbound-sales": "optional"
+      }
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "automation glue",
+      "type": "workflow automation platform",
+      "purpose": "Webhook, reply-to-CRM, follow-up, content handoff, and approved workflow automation with AI/MCP nodes.",
+      "upstream_url": "https://github.com/n8n-io/n8n",
+      "install": {
+        "method": "Cloud or self-host with Docker",
+        "command": "",
+        "notes": "Defer until repeated workflows prove the need."
+      },
+      "license": "Sustainable Use License, fair-code but not OSI open source.",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Very large active project.",
+      "why_chosen": "Useful later when repeated workflows exist between H66 production, Muse operations, CRM, and follow-up tasks.",
+      "alternatives_rejected": "Simple cron and API scripts are leaner at current scale. Postiz is narrower for social scheduling.",
+      "risk": "Concentrates credentials. Isolate secrets, restrict workflow editing, add approval steps, and back up encryption key/database.",
+      "audit_status": "Not a skill. Review workflow credentials and MCP exposure before enabling.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; credential concentration and ops cost",
+      "profiles": [
+        "content-outbound",
+        "outbound-sales",
+        "engineering",
+        "commerce-arbitrage"
+      ],
+      "profile_tiers": {
+        "content-outbound": "optional",
+        "outbound-sales": "optional",
+        "engineering": "optional",
+        "commerce-arbitrage": "optional"
+      }
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "category": "browser debugging",
+      "type": "MCP server + CLI + bundled skills",
+      "purpose": "Performance traces, LCP, console, network, memory leaks, accessibility, cookies, and auth debugging in Chrome.",
+      "upstream_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "install": {
+        "method": "MCP server via npx with telemetry disabled",
+        "command": "npx -y chrome-devtools-mcp@latest --no-usage-statistics --no-performance-crux",
+        "notes": "Use disposable profile, no personal logged-in accounts. Add --no-usage-statistics and consider --no-performance-crux. Pin version."
+      },
+      "license": "BSD-3-Clause",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official Chrome DevTools project with many releases.",
+      "why_chosen": "Conditional second browser tool for debugging that Playwright does not cover as deeply.",
+      "alternatives_rejected": "Playwright MCP remains default for navigation, clicking, forms, and tests. Do not enable both everywhere.",
+      "risk": "Exposes browser content/data to the MCP client. Disable usage statistics and CrUX unless explicitly wanted.",
+      "audit_status": "Review MCP tools and scan bundled skills with SkillSpector --no-llm before installing them.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "high if always enabled; enable for debugging sessions only",
+      "profiles": [
+        "qa",
+        "engineering",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "qa": "optional",
+        "engineering": "optional",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub MCP Server",
+      "category": "operations",
+      "type": "MCP server",
+      "purpose": "Repositories, code search, issues, pull requests, Actions, and security alerts through GitHub's official MCP server.",
+      "upstream_url": "https://github.com/github/github-mcp-server",
+      "install": {
+        "method": "Remote MCP or local Docker/binary with least-privilege auth",
+        "command": "",
+        "notes": "Never commit MCP configuration containing tokens."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-16 against upstream or official sources. Official GitHub MCP server, recent release and commit signals in Dec 2026.",
+      "why_chosen": "Core GitHub layer when the harness does not already provide a signed-in GitHub connector.",
+      "alternatives_rejected": "Native harness GitHub connectors and gh CLI workflows overlap. Do not duplicate access without a reason.",
+      "risk": "Token scope is the main risk. Prefer OAuth or fine-grained repo-scoped access, read-only by default, approval for writes.",
+      "audit_status": "Not a skill. Review toolsets and token scope before enabling.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "high if all toolsets enabled; trim toolsets and token scope",
+      "profiles": [
+        "engineering",
+        "qa",
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "engineering": "default",
+        "qa": "optional",
+        "reverse-engineering": "optional"
+      }
+    },
+    {
+      "id": "wshobson-selective",
+      "name": "wshobson selective skills",
+      "category": "engineering",
+      "type": "catalog / plugin marketplace",
+      "purpose": "Selective singles such as code-review-excellence, e2e-testing-patterns, sql-optimization-patterns, python-testing-patterns, and git-advanced-workflows.",
+      "upstream_url": "https://github.com/wshobson/agents",
+      "install": {
+        "method": "Install single skills only",
+        "command": "npx skills add wshobson/agents --skill code-review-excellence",
+        "notes": "Discovery shelf, not a bulk install."
+      },
+      "license": "MIT for free catalog. Paid verified layer exists.",
+      "activity": "Checked 2026-12-18: wshobson/agents active cross-harness catalog (199 agents/186 skills/103 commands per upstream README). Parts bin only; install named singles after scan.",
+      "why_chosen": "Optional singles where Superpowers has a gap, for example a language testing pattern. Catalog itself is never installed.",
+      "alternatives_rejected": "Superpowers wins default process. ECC/agency-agents/VoltAgent are duplicate shelves; see prebuilt decision doc in agent-essentials.",
+      "risk": "Plugin context cost, duplicated agents, generated adapters, hooks, and MCP additions. Install singles only.",
+      "audit_status": "Scan each selected skill with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "engineering",
+        "qa"
+      ],
+      "profile_tiers": {
+        "engineering": "optional",
+        "qa": "optional"
+      }
+    },
+    {
+      "id": "google-gemini-skill",
+      "name": "Google Gemini API skill",
+      "category": "vendor API",
+      "type": "SKILL.md skill",
+      "purpose": "Build with Gemini API using Google's official skill guidance.",
+      "upstream_url": "https://github.com/google-gemini/gemini-skills",
+      "install": {
+        "method": "Selective skill install",
+        "command": "npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global",
+        "notes": "Install one product skill at a time."
+      },
+      "license": "Apache-2.0",
+      "activity": "Checked 2026-12-18: google-gemini/gemini-skills, Apache-2.0, active. Upstream README states it is not an officially supported Google product. Project-scoped only; scan before install.",
+      "why_chosen": "Strong vendor skill when Alex is building with Gemini models or APIs for content or automation.",
+      "alternatives_rejected": "Context7 covers generic docs. Anthropic and OpenAI vendor skills win only for their own APIs.",
+      "risk": "Vendor-specific API-key surface and model-name churn. Keep project-scoped, never global by default.",
+      "audit_status": "Scan with SkillSpector --no-llm before installing.",
+      "tier": "default",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "content-automation",
+        "engineering"
+      ],
+      "profile_tiers": {
+        "content-automation": "default",
+        "engineering": "optional"
+      }
+    },
+    {
+      "id": "shopify-dev-mcp",
+      "name": "Shopify Dev MCP / AI Toolkit",
+      "category": "commerce",
+      "type": "MCP server",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "low: focused developer-docs/schema tools",
+      "profiles": [
+        "commerce-arbitrage",
+        "engineering"
+      ],
+      "profile_tiers": {
+        "commerce-arbitrage": "optional",
+        "engineering": "optional"
+      },
+      "purpose": "Official Shopify developer docs and Admin GraphQL schema grounding for building store integrations. Does not operate a live store by itself.",
+      "upstream_url": "https://github.com/Shopify/shopify-ai-toolkit",
+      "install": {
+        "method": "MCP server, review before enabling",
+        "command": "npx -y @shopify/dev-mcp@latest",
+        "notes": "Pin version after review. Store operations need separately authenticated Shopify CLI/API access and approval."
+      },
+      "license": "Toolkit MIT; npm package metadata ISC. Verify at install time.",
+      "activity": "Checked 2026-12-18: Shopify official AI Toolkit / Dev MCP active. Read-only developer resources; no store data by default.",
+      "why_chosen": "Only official Shopify agent surface worth listing. Marketplace/Kijiji have no equivalent public personal-listing API, so commerce profile is assisted workflow plus approval, not autonomous posting/scraping.",
+      "alternatives_rejected": "Unofficial Marketplace scrapers/posters rejected: Meta automated collection/posting outside official APIs risks account restriction.",
+      "risk": "Do not confuse docs/schema access with permission to mutate a store. Require approval for price, inventory, order, or listing changes.",
+      "audit_status": "Not a skill. Review MCP tools and pin version before enabling."
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "category": "reverse engineering",
+      "type": "desktop/CLI framework",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "none in context; large local install, JDK required",
+      "profiles": [
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "reverse-engineering": "default"
+      },
+      "purpose": "Static analysis and decompilation of native binaries for authorized interoperability, debugging, and security review.",
+      "upstream_url": "https://github.com/NationalSecurityAgency/ghidra",
+      "install": {
+        "method": "Official release download, manual install",
+        "command": "",
+        "notes": "Use current official release and check security advisories. Analyze copies in an isolated workspace; never execute unknown samples on the host."
+      },
+      "license": "Apache-2.0 for main tree; some helper components have separate licenses.",
+      "activity": "Checked 2026-12-18: NSA-maintained, active releases (12.2 in Oct 2026 per upstream).",
+      "why_chosen": "Default native-binary analyzer: maintained, permissive, decompiler plus scripting. Rizin is the CLI/scripting alternative, not a second default.",
+      "alternatives_rejected": "IDA/Binary Ninja are commercial and not needed as default. Community Ghidra MCP bridges are optional only after code review; none is default.",
+      "risk": "Malicious samples can exploit parsers. Isolate, snapshot, keep current, authorized targets only.",
+      "audit_status": "Not a skill. Verify release checksum/advisories before install."
+    },
+    {
+      "id": "rizin",
+      "name": "Rizin",
+      "category": "reverse engineering",
+      "type": "CLI framework",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; CLI output must be targeted",
+      "profiles": [
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "reverse-engineering": "optional"
+      },
+      "purpose": "Scriptable command-line binary analysis, disassembly, debugging, and hex editing.",
+      "upstream_url": "https://github.com/rizinorg/rizin",
+      "install": {
+        "method": "Official install instructions",
+        "command": "",
+        "notes": "Optional CLI complement to Ghidra. Official rizin-mcp exists in rizinorg; review before enabling any MCP bridge."
+      },
+      "license": "LGPL-3.0 (with per-file licenses).",
+      "activity": "Checked 2026-12-18: rizinorg active, updated Dec 2026 per upstream org listing.",
+      "why_chosen": "Best CLI-first alternative when agent scripting matters more than GUI decompilation.",
+      "alternatives_rejected": "radare2 overlaps; Rizin is the cleaner maintained fork. Do not install both by default.",
+      "risk": "Debugger/exploitation features require authorized targets and isolated environment.",
+      "audit_status": "Not a skill. Review install source and any MCP bridge before enabling."
+    },
+    {
+      "id": "jadx",
+      "name": "JADX",
+      "category": "reverse engineering",
+      "type": "CLI/GUI decompiler",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; decompiled output can be huge, search targeted",
+      "profiles": [
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "reverse-engineering": "optional"
+      },
+      "purpose": "Decompile Android APK/DEX to Java-like source and decode manifest/resources for authorized app review.",
+      "upstream_url": "https://github.com/skylot/jadx",
+      "install": {
+        "method": "Official release or package manager",
+        "command": "",
+        "notes": "Optional, Android only. Decompilation is approximate; verify against smali/runtime behavior."
+      },
+      "license": "Apache-2.0.",
+      "activity": "Checked 2026-12-18: skylot/jadx maintained, active releases.",
+      "why_chosen": "Default choice only when target is Android; otherwise it is dead weight, so optional in profile.",
+      "alternatives_rejected": "Ghidra handles native code inside APKs; JADX wins for DEX/Java layer.",
+      "risk": "APKs may contain secrets/personal data. Handle as sensitive; authorized apps only.",
+      "audit_status": "Not a skill. Verify release source before install."
+    },
+    {
+      "id": "mitmproxy",
+      "name": "mitmproxy",
+      "category": "reverse engineering",
+      "type": "intercepting proxy",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; captures may contain secrets, summarize and redact",
+      "profiles": [
+        "reverse-engineering",
+        "qa"
+      ],
+      "profile_tiers": {
+        "reverse-engineering": "optional",
+        "qa": "optional"
+      },
+      "purpose": "Inspect HTTP/HTTPS/WebSocket traffic of own or authorized apps for API debugging and interoperability.",
+      "upstream_url": "https://github.com/mitmproxy/mitmproxy",
+      "install": {
+        "method": "Official install instructions",
+        "command": "",
+        "notes": "Optional network layer. Use test accounts/devices, redact captures, never intercept third-party traffic."
+      },
+      "license": "MIT.",
+      "activity": "Checked 2026-12-18: mitmproxy project maintained.",
+      "why_chosen": "Lean official-grade proxy for API reverse engineering. Chrome DevTools wins for browser-only debugging; mitmproxy wins for apps/devices.",
+      "alternatives_rejected": "Wireshark/tshark optional for packet-level work; heavier and less API-focused.",
+      "risk": "TLS interception and captures are sensitive. Authorized devices/accounts only; certificate pinning bypass is out of scope unless Alex owns the app and explicitly approves.",
+      "audit_status": "Not a skill. Review install source; treat captures as secrets."
+    },
+    {
+      "id": "frida",
+      "name": "Frida",
+      "category": "reverse engineering",
+      "type": "dynamic instrumentation toolkit",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; scripts are code with target-process privileges",
+      "profiles": [
+        "reverse-engineering"
+      ],
+      "profile_tiers": {
+        "reverse-engineering": "optional"
+      },
+      "purpose": "Dynamic instrumentation of own or authorized apps for debugging and behavior verification.",
+      "upstream_url": "https://github.com/frida/frida",
+      "install": {
+        "method": "Official install instructions",
+        "command": "",
+        "notes": "Optional, high privilege. Test device/account only. No credential theft, DRM/license bypass, or third-party app tampering."
+      },
+      "license": "wxWindows Library Licence / LGPL-2.0 with exception; verify components.",
+      "activity": "Checked 2026-12-18: Frida project maintained.",
+      "why_chosen": "Standard dynamic layer when static analysis cannot answer behavior questions.",
+      "alternatives_rejected": "Static Ghidra/JADX first; Frida only when runtime evidence is required.",
+      "risk": "Hooks run inside target process. Isolate device, snapshot, authorized targets only.",
+      "audit_status": "Not a skill. Review scripts before running; treat as privileged code."
+    }
+  ]
+}

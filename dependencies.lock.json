@@ -1,0 +1,26 @@
+{
+  "repo": "yyzhang3495/agent-essentials",
+  "version": "0.2.0",
+  "required_ids": [
+    "native-progressive-disclosure",
+    "skill-router",
+    "context-budget",
+    "install-gate",
+    "vercel-find-skills",
+    "nvidia-skillspector"
+  ],
+  "entry_ids": [
+    "native-progressive-disclosure",
+    "skill-router",
+    "context-budget",
+    "install-gate",
+    "vercel-find-skills",
+    "nvidia-skillspector",
+    "anthropic-skill-creator",
+    "rtk",
+    "context-mode",
+    "basic-memory",
+    "yya007-skillfinder"
+  ],
+  "entry_ids_sha256": "5b80431fb1c50f8d0261111eaa453bf8946b536cf86d3ef078b3e3c4c8f0012e"
+}
