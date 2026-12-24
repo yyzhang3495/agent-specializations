@@ -20,7 +20,7 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
   - Context: high if all toolsets enabled; trim toolsets and token scope
   - Audit: Not a skill. Review toolsets and token scope before enabling.
 
-## Optional upgrades (12)
+## Optional upgrades (13)
 
 - **Playwright MCP** (`playwright-mcp`, MCP server): Automate and verify websites through accessibility snapshots, clicks, forms, extraction, screenshots, and flow tests.
   - Upstream: https://github.com/microsoft/playwright-mcp
@@ -37,6 +37,10 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
   - Context: none until evals run; provider calls cost tokens/money
   - Audit: Not a skill. Review provider configuration before running evals with private prompts.
   - Review command: `npm install -g promptfoo`
+- **Skill Loop (Nate Herk)** (`skill-loop`, SKILL.md skill (gated download)): Optimize an existing skill by tracing a run for wasted actions, editing a copy, and blind-judging old vs new output on quality, time, and cost before promoting the copy.
+  - Upstream: https://www.instagram.com/reel/DhToLM0BGVD/
+  - Context: low until a loop runs; loop runs cost tokens/time
+  - Audit: Not downloaded or scanned yet. SkillSpector --no-llm scan required before any install.
 - **CLI-Anything** (`cli-anything`, CLI generator + registry): Generate agent-callable CLI wrappers around software with native automation APIs, JSON output, tests, and generated skills.
   - Upstream: https://github.com/HKUDS/CLI-Anything
   - Context: medium: generated CLI/skill must be reviewed; generation costs tokens

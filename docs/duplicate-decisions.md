@@ -1,6 +1,6 @@
 # Duplicate decisions
 
-Checked 2026-12-18. Winners are defaults; losers are optional, watchlist, or rejected with reasons.
+Checked 2026-12-18; skill-optimization row added 2026-12-23. Winners are defaults; losers are optional, watchlist, or rejected with reasons.
 
 | Job | Winner | Losers and why |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Checked 2026-12-18. Winners are defaults; losers are optional, watchlist, or rej
 | Browser QA | Playwright MCP | Chrome DevTools optional for performance/console/network debugging; enabling both everywhere bloats context |
 | Engineering process | Superpowers selected singles | wshobson optional singles; ECC/oh-my-agent/agency/VoltAgent catalogs rejected as installs |
 | Skill authoring QA | Anthropic skill-creator on-demand | Superpowers writing-skills overlaps; Promptfoo is for prompt/agent evals, not skill packaging |
+| Skill optimization | Skill Loop optional (QA/engineering) | skill-creator benchmarks at authoring time and Promptfoo evals in CI; neither traces a live skill run for wasted actions and blind-judges a copy on quality, time, and cost |
 | Token/context | context-budget rules first; RTK or Context Mode trial | Headroom rejected: provider API path trust. Do not stack token layers |
 | Memory | Markdown task/decision files | Basic Memory optional only when files stop scaling |
 | Native RE | Ghidra | Rizin optional CLI; commercial IDA/Binary Ninja not default; community MCP bridges review-only |

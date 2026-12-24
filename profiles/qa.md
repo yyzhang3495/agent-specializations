@@ -21,7 +21,7 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
   - Audit: Not a skill. Review provider configuration before running evals with private prompts.
   - Review command: `npm install -g promptfoo`
 
-## Optional upgrades (4)
+## Optional upgrades (5)
 
 - **Chrome DevTools MCP** (`chrome-devtools-mcp`, MCP server + CLI + bundled skills): Performance traces, LCP, console, network, memory leaks, accessibility, cookies, and auth debugging in Chrome.
   - Upstream: https://github.com/ChromeDevTools/chrome-devtools-mcp
@@ -42,9 +42,14 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
   - Context: none in context; captures may contain secrets, summarize and redact
   - Audit: Not a skill. Review install source; treat captures as secrets.
 
+- **Skill Loop (Nate Herk)** (`skill-loop`, SKILL.md skill (gated download)): Optimize an existing skill by tracing a run for wasted actions, editing a copy, and blind-judging old vs new output on quality, time, and cost before promoting the copy.
+  - Upstream: https://www.instagram.com/reel/DhToLM0BGVD/
+  - Context: low until a loop runs; loop runs cost tokens/time
+  - Audit: Not downloaded or scanned yet. SkillSpector --no-llm scan required before any install. Gated free download in the creator's Skool community; do not vendor the skill text.
+
 ## Workflow notes
 
-Default: Superpowers verification/TDD/debugging singles + Playwright MCP + Promptfoo. Anthropic skill-creator is referenced from essentials for skill QA. Chrome DevTools optional for performance/console/network; wshobson e2e single optional.
+Default: Superpowers verification/TDD/debugging singles + Playwright MCP + Promptfoo. Anthropic skill-creator is referenced from essentials for skill authoring QA; Skill Loop is the optional post-hoc optimizer for a live skill that is slow or expensive. Chrome DevTools optional for performance/console/network; wshobson e2e single optional.
 
 ## Gate
 

@@ -12,8 +12,8 @@ Start with essentials. Then pick **one** specialization, install its minimal def
 | [content-outbound](profiles/content-outbound.md) | 1 | 3 | Publish and operate: scheduling, posting package, comments, polls, stories, account warming within platform rules, analytics feedback. |
 | [marketing](profiles/marketing.md) | 2 | 4 | Positioning, copy, CRO, SEO/local SEO, competitor and market evidence. |
 | [outbound-sales](profiles/outbound-sales.md) | 2 | 6 | Prospecting, cold email, verification, sending infrastructure, CRM, follow-up with approval gates. |
-| [engineering](profiles/engineering.md) | 3 | 12 | Build software: process, docs, code search, GitHub, vendor APIs, automation glue. |
-| [qa](profiles/qa.md) | 3 | 4 | Checks: browser verification, evals, regression, review gates, skill quality. |
+| [engineering](profiles/engineering.md) | 3 | 13 | Build software: process, docs, code search, GitHub, vendor APIs, automation glue. |
+| [qa](profiles/qa.md) | 3 | 5 | Checks: browser verification, evals, regression, review gates, skill quality. |
 | [reverse-engineering](profiles/reverse-engineering.md) | 1 | 11 | Authorized analysis of binaries, apps, APIs, and network behavior. Static first, dynamic only with permission. |
 | [documents-research](profiles/documents-research.md) | 2 | 2 | Documents and evidence: office files, known-site extraction, discovery search, media ingestion. |
 | [commerce-arbitrage](profiles/commerce-arbitrage.md) | 0 | 4 | Shopify to Marketplace/Kijiji assisted workflow: product evidence, pricing, listing drafts, approval before posting. No unofficial scraping/posting bots. |
