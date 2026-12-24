@@ -12,7 +12,12 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
   - Audit: Scan each new or updated skill with SkillSpector --no-llm before installing. Prior local scan flagged the marketingskills group CAUTION, so review findings per skill.
   - Review command: `npx skills add coreyhaines31/marketingskills --skill product-marketing`
 
-## Optional upgrades (3)
+## Optional upgrades (4)
+
+- **YouTube Agent Skill (selective singles)** (`youtube-agent-skill-selective`, SKILL.md skills catalog, MIT): YouTube calendar, comments, and analytics singles for publishing feedback.
+  - Upstream: https://github.com/Jakeschincariol/youtube-agent-skill
+  - Context: low per single; high if bulk installed
+  - Audit: Pick singles only, scan each with SkillSpector --no-llm. It does not publish; posting stays under this profile's gate.
 
 - **Playwright MCP** (`playwright-mcp`, MCP server): Automate and verify websites through accessibility snapshots, clicks, forms, extraction, screenshots, and flow tests.
   - Upstream: https://github.com/microsoft/playwright-mcp
@@ -30,7 +35,7 @@ Requires `agent-essentials` first. Install selectively; scan third-party skills 
 
 ## Workflow notes
 
-Default is workflow plus marketingskills social single. Native platform/Muse connectors are the lean default at current volume; Postiz/n8n/Playwright are optional upgrades when scheduling volume or handoff automation proves painful.
+Default is workflow plus marketingskills social single. Native platform/Muse connectors are the lean default at current volume; Postiz/n8n/Playwright are optional upgrades when scheduling volume or handoff automation proves painful. YouTube Agent calendar/comments/analytics singles are optional feedback tools, not a publisher. Hosted-credit YouTube data services stay out under the open-source-only rule.
 
 ## Gate
 

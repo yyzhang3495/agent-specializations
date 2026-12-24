@@ -3,7 +3,7 @@
   "repo": {
     "name": "agent-specializations",
     "version": "0.2.0",
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "description": "Clickable specialization profiles layered on agent-essentials. Minimal defaults, optional upgrades, link-first third-party entries."
   },
   "tooling_version": "0.2.0",
@@ -312,7 +312,7 @@
       "license": "MIT",
       "activity": "Checked 2026-12-18: SYSTRAN/faster-whisper, MIT, maintained; model weights have their own terms.",
       "why_chosen": "Lean local caption engine for HyperFrames or Remotion. CPU int8 can work for short-form content.",
-      "alternatives_rejected": "WhisperX is deferred until forced alignment or diarization is needed. whisper.cpp is less direct for a Python/OpenCode pipeline.",
+      "alternatives_rejected": "WhisperX is optional for forced alignment or diarization. whisper.cpp is less direct for a Python/OpenCode pipeline.",
       "risk": "Model files and fine-tunes need separate license checks. GPU use needs CUDA/cuBLAS/cuDNN setup.",
       "audit_status": "Not a skill. Review model source and license before commercial use.",
       "tier": "default",
@@ -323,6 +323,200 @@
       ],
       "profile_tiers": {
         "content-automation": "default"
+      }
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "content production",
+      "type": "CLI dependency",
+      "purpose": "Render, mux, trim, extract frames, normalize loudness, and convert media in every video pipeline.",
+      "upstream_url": "https://ffmpeg.org/",
+      "install": {
+        "method": "System package or upstream build",
+        "command": "ffmpeg -version",
+        "notes": "Verify the installed build and its license flags. No binary is bundled in this repo."
+      },
+      "license": "LGPL 2.1+ by default; GPL when built with GPL components. Check the exact build before redistribution.",
+      "activity": "Checked 2026-12-24 via yt automation audit: mature, actively maintained upstream project.",
+      "why_chosen": "Every renderer in this stack already depends on it. Naming it makes frame extraction, loudness, and export specs explicit for the agent.",
+      "alternatives_rejected": "MoviePy adds a Python layer over FFmpeg. LosslessCut is a GUI trimmer; the agent should call FFmpeg directly.",
+      "risk": "Builds differ in codecs and license. Untrusted media inputs still need care; keep commands explicit with fixed output paths.",
+      "audit_status": "Not a skill. Record build version and license flags at setup.",
+      "tier": "default",
+      "activation": "external-tool",
+      "context_burden": "none in context; local compute",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "default"
+      }
+    },
+    {
+      "id": "claude-video-watch",
+      "name": "claude-video /watch",
+      "category": "content research",
+      "type": "SKILL.md skill",
+      "purpose": "Analyze a reference video: download, extract timestamped frames, pull transcript, and hand the agent evidence for format replication.",
+      "upstream_url": "https://github.com/bradautomates/claude-video",
+      "install": {
+        "method": "Selective skill install after scan",
+        "notes": "Link-first. Scan with SkillSpector --no-llm and pin a release before installing."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-24 via yt automation audit: MIT, latest release v0.3.2 (2026-09-25) in audit search results.",
+      "why_chosen": "Reference analysis is the missing first step for remake workflows. yt-dlp alone ingests media but does not produce timestamped frame and transcript evidence.",
+      "alternatives_rejected": "Manual frame scrubbing is slow and unrepeatable. Paid hosted analysis services are excluded by the open-source-only rule.",
+      "risk": "Downloads third-party video. Use for owned, licensed, or reference analysis only; final output keeps original story, characters, and assets.",
+      "audit_status": "Scan with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium; frames and transcript enter context per video",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "animation-director",
+      "name": "Animation Director (original)",
+      "category": "content production",
+      "type": "SKILL.md skill (original, in this repo)",
+      "purpose": "Shot-by-shot direction sheet before building: movement, camera, light, sound, 3D scene checklist, and style direction.",
+      "upstream_url": "https://github.com/yyzhang3495/agent-specializations/tree/main/skills/animation-director",
+      "install": {
+        "method": "Copy skills/animation-director from this repo",
+        "notes": "Original skill written for this stack. No gated prompt text copied."
+      },
+      "license": "MIT (original material in this repo)",
+      "activity": "Added 2026-12-24 from yt automation audit. Direction method observed in saved posts; text written from scratch.",
+      "why_chosen": "Direction quality was missing between reference analysis and rendering. A direction sheet gives the builder a contract and the reviewer a frame checklist.",
+      "alternatives_rejected": "Comment-gated Director prompt packs are unresolved and unlicensed for reuse. Style prompt packs are gated; only style names inform this skill.",
+      "risk": "Low. Main risk is directing shots the chosen generation route cannot build; the skill flags paid-generation shots before spending.",
+      "audit_status": "SkillSpector 2.12.0 --no-llm on 2026-12-24: SAFE, score 0.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "explainer-video",
+      "name": "explainer-video",
+      "category": "content production",
+      "type": "SKILL.md skill + renderer",
+      "purpose": "Faceless explainer videos in many styles with Three.js/Canvas scenes, 1080p render, voice, captions, sound, and overlap QA.",
+      "upstream_url": "https://github.com/doorlessai/explainer-video",
+      "install": {
+        "method": "Selective skill install after scan",
+        "notes": "Link-first. Pin a commit; very new repo. Check bundled asset licenses before commercial use."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-24 via yt automation audit: created 2026-12-06, active Dec 2026, very new.",
+      "why_chosen": "Strong fit for the faceless explainer lane with built-in overlap QA. Broader than Manim for this stack.",
+      "alternatives_rejected": "Manim is math-narrow. HyperFrames stays the default renderer; this is an optional style library, not a second default.",
+      "risk": "Very new repo: churn, unproven maintenance, possible asset-license surprises. Pin commit and re-scan on update.",
+      "audit_status": "Scan with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low-medium",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "chatterbox-tts",
+      "name": "Chatterbox TTS",
+      "category": "content production",
+      "type": "Python library (voice)",
+      "purpose": "Local expressive text-to-speech and voice cloning for narration.",
+      "upstream_url": "https://github.com/resemble-ai/chatterbox",
+      "install": {
+        "method": "Python package, pinned version",
+        "command": "pip install chatterbox-tts",
+        "notes": "Pin the version. Clone only voices with consent; keep watermark/disclosure behavior."
+      },
+      "license": "MIT code and weights per audit check 2026-12-24; recheck at install.",
+      "activity": "Checked 2026-12-24 via yt automation audit: retired/unmaintained warning as of Aug 2026 in audit search results.",
+      "why_chosen": "Cleanest open-source voice option from the audit on license. Fish Speech and VoiceStudio default weights carry non-commercial or revenue limits.",
+      "alternatives_rejected": "Fish Speech license limits and AudioCraft/MusicGen non-commercial weights are excluded. VoiceStudio default weights are CC-BY-NC.",
+      "risk": "Unmaintained: pin version, expect dependency rot. Voice cloning needs consent and disclosure; record weight license before monetized use.",
+      "audit_status": "Not a skill. Review model source, license, and consent before commercial use.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; local compute",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
+      }
+    },
+    {
+      "id": "youtube-agent-skill-selective",
+      "name": "YouTube Agent Skill (selective singles)",
+      "category": "content strategy",
+      "type": "SKILL.md skills catalog",
+      "purpose": "YouTube-specific singles: script, packaging, viral analysis, retention, editing notes, plus calendar, comments, and analytics for outbound.",
+      "upstream_url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+      "install": {
+        "method": "Selective singles only",
+        "notes": "Pick 3 to 5 singles. Never bulk install all 11. Scan each with SkillSpector --no-llm."
+      },
+      "license": "MIT",
+      "activity": "Checked 2026-12-24 via yt automation audit: created 2026-09-16, small commit history.",
+      "why_chosen": "Fills YouTube hook, script, package, and retention gaps that marketingskills singles do not cover.",
+      "alternatives_rejected": "Bulk install rejected for routing bloat. Hosted YouTube data services with credits are excluded by the open-source-only rule.",
+      "risk": "Small, young repo; quality varies per single. It does not publish; posting stays with content-outbound rules.",
+      "audit_status": "Scan each selected single with SkillSpector --no-llm before installing.",
+      "tier": "optional",
+      "activation": "on-demand",
+      "context_burden": "low per single; high if bulk installed",
+      "profiles": [
+        "content-automation",
+        "content-outbound"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional",
+        "content-outbound": "optional"
+      }
+    },
+    {
+      "id": "whisperx",
+      "name": "WhisperX",
+      "category": "content production",
+      "type": "Python library",
+      "purpose": "Word-level alignment and speaker diarization when faster-whisper timing or speaker labels are not enough.",
+      "upstream_url": "https://github.com/m-bain/whisperX",
+      "install": {
+        "method": "Python package",
+        "command": "pip install whisperx",
+        "notes": "Optional only. Heavier stack than faster-whisper; add when a pilot proves the need."
+      },
+      "license": "BSD-2-Clause code; alignment and diarization model licenses vary.",
+      "activity": "Checked 2026-12-24 via yt automation audit: established open-source project.",
+      "why_chosen": "Only open-source option in the audit for diarization and exact word alignment beyond the default caption engine.",
+      "alternatives_rejected": "faster-whisper stays default: leaner and sufficient for single-speaker captions.",
+      "risk": "Model downloads and licenses vary per component. GPU memory and dependency weight are higher than faster-whisper.",
+      "audit_status": "Not a skill. Review each model source and license before commercial use.",
+      "tier": "optional",
+      "activation": "external-tool",
+      "context_burden": "none in context; local compute",
+      "profiles": [
+        "content-automation"
+      ],
+      "profile_tiers": {
+        "content-automation": "optional"
       }
     },
     {
@@ -878,7 +1072,7 @@
       "name": "Google Gemini API skill",
       "category": "vendor API",
       "type": "SKILL.md skill",
-      "purpose": "Build with Gemini API using Google's official skill guidance.",
+      "purpose": "Build with Gemini API using Google's official skill guidance. Generation and API guidance only; not the OpenCode director model.",
       "upstream_url": "https://github.com/google-gemini/gemini-skills",
       "install": {
         "method": "Selective skill install",
@@ -887,7 +1081,7 @@
       },
       "license": "Apache-2.0",
       "activity": "Checked 2026-12-18: google-gemini/gemini-skills, Apache-2.0, active. Upstream README states it is not an officially supported Google product. Project-scoped only; scan before install.",
-      "why_chosen": "Strong vendor skill when Alex is building with Gemini models or APIs for content or automation.",
+      "why_chosen": "Vendor skill for Gemini generation/API work in content pipelines. Director model routing lives in agent-essentials, not here.",
       "alternatives_rejected": "Context7 covers generic docs. Anthropic and OpenAI vendor skills win only for their own APIs.",
       "risk": "Vendor-specific API-key surface and model-name churn. Keep project-scoped, never global by default.",
       "audit_status": "Scan with SkillSpector --no-llm before installing.",

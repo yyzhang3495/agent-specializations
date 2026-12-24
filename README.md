@@ -1,6 +1,6 @@
 # Agent Specializations
 
-Clickable specialization profiles layered on the private `agent-essentials` core. Checked 2026-12-18. Version 0.2.0.
+Clickable specialization profiles layered on the private `agent-essentials` core. Checked 2026-12-24. Version 0.2.0.
 
 Start with essentials. Then pick **one** specialization, install its minimal default set selectively, and add optional upgrades only for a named gap. Shared tools are stored once in `manifest.json` and referenced by multiple profiles; instructions are not duplicated.
 
@@ -8,8 +8,8 @@ Start with essentials. Then pick **one** specialization, install its minimal def
 
 | Profile | Default | Optional/watchlist | Use |
 | --- | ---: | ---: | --- |
-| [content-automation](profiles/content-automation.md) | 3 | 6 | Make the asset: ideation, script, generation, edit, captions, render, QA handoff. |
-| [content-outbound](profiles/content-outbound.md) | 1 | 3 | Publish and operate: scheduling, posting package, comments, polls, stories, account warming within platform rules, analytics feedback. |
+| [content-automation](profiles/content-automation.md) | 4 | 12 | Make the asset: ideation, script, generation, edit, captions, render, QA handoff. |
+| [content-outbound](profiles/content-outbound.md) | 1 | 4 | Publish and operate: scheduling, posting package, comments, polls, stories, account warming within platform rules, analytics feedback. |
 | [marketing](profiles/marketing.md) | 2 | 4 | Positioning, copy, CRO, SEO/local SEO, competitor and market evidence. |
 | [outbound-sales](profiles/outbound-sales.md) | 2 | 6 | Prospecting, cold email, verification, sending infrastructure, CRM, follow-up with approval gates. |
 | [engineering](profiles/engineering.md) | 3 | 13 | Build software: process, docs, code search, GitHub, vendor APIs, automation glue. |
